@@ -1,0 +1,53 @@
+{
+  "_comment": "Regression baseline for CI. Produced by: python -m evals.run_eval --backend replay --embedder hashing --out evals/baseline.json. Only the gated metrics in evals/metrics.py:GATED_METRICS are compared, with a 0.05 tolerance. Regenerate deliberately, never to silence a failure you have not explained.",
+  "config": {
+    "backend": "replay:recorded_trace.jsonl",
+    "embedder": "hashing",
+    "store": "memory",
+    "ablation": "full",
+    "split": "holdout",
+    "extra_instructions": "",
+    "max_steps": 8,
+    "holdout_fraction": 0.4,
+    "seed": 20261202,
+    "indexed_documents": 71
+  },
+  "metrics": {
+    "n_examples": 39,
+    "event_type_accuracy": 0.7435897435897436,
+    "event_type_macro_f1": 0.7375850340136054,
+    "direction_accuracy": 1.0,
+    "direction_macro_f1": 1.0,
+    "magnitude_accuracy": 0.7435897435897436,
+    "magnitude_macro_f1": 0.7578264872382519,
+    "entity_exact": 0.7948717948717948,
+    "entity_token_f1": 0.868131868131868,
+    "evidence_token_f1": 0.8054703505066946,
+    "numeric_exact": 0.9743589743589743,
+    "all_categorical_correct": 0.5641025641025641,
+    "evidence_grounded": 0.9743589743589743,
+    "schema_valid": 1.0,
+    "finalized": 1.0,
+    "mean_steps": 3.8205128205128207,
+    "mean_latency_s": 0.0006666666666666668,
+    "rejected_finalize_rate": 0.0,
+    "tool_error_rate": 0.0,
+    "error_recovery_rate": 1.0,
+    "tool_calls": {
+      "finalize": 39,
+      "lookup_guideline": 30,
+      "search_examples": 41,
+      "validate_record": 39
+    },
+    "statuses": {
+      "finalized": 39
+    },
+    "label_recall@1": 0.38461538461538464,
+    "label_recall@3": 0.6666666666666666,
+    "label_recall@5": 0.7948717948717948,
+    "label_mrr": 0.5294871794871795,
+    "top1_agreement": 0.38461538461538464,
+    "guideline_hit_rate": 1.0,
+    "n_queries": 39.0
+  }
+}

@@ -1,0 +1,3388 @@
+{
+  "config": {
+    "backend": "claude-cli:sonnet",
+    "embedder": "fastembed",
+    "store": "memory",
+    "ablation": "no-retrieval",
+    "split": "loo",
+    "extra_instructions": "Retrieval is unavailable in this configuration. Work from the input text and the field definitions above.",
+    "max_steps": 8,
+    "holdout_fraction": 0.4,
+    "seed": 20261202,
+    "indexed_documents": 110
+  },
+  "metrics": {
+    "n_examples": 101,
+    "event_type_accuracy": 0.8811881188118812,
+    "event_type_macro_f1": 0.882989717626181,
+    "direction_accuracy": 0.9306930693069307,
+    "direction_macro_f1": 0.8367875996552467,
+    "magnitude_accuracy": 0.6732673267326733,
+    "magnitude_macro_f1": 0.6714054903059286,
+    "entity_exact": 0.6633663366336634,
+    "entity_token_f1": 0.8021452145214522,
+    "evidence_token_f1": 0.7519680305153077,
+    "numeric_exact": 0.8811881188118812,
+    "all_categorical_correct": 0.5148514851485149,
+    "evidence_grounded": 1.0,
+    "schema_valid": 1.0,
+    "finalized": 1.0,
+    "mean_steps": 2.0,
+    "mean_latency_s": 17.666306930693068,
+    "rejected_finalize_rate": 0.0,
+    "tool_error_rate": 0.0,
+    "error_recovery_rate": 1.0,
+    "tool_calls": {
+      "finalize": 101,
+      "validate_record": 101
+    },
+    "statuses": {
+      "finalized": 101
+    },
+    "label_recall@1": 0.6633663366336634,
+    "label_recall@3": 0.8712871287128713,
+    "label_recall@5": 0.9405940594059405,
+    "label_mrr": 0.7711221122112212,
+    "top1_agreement": 0.6633663366336634,
+    "guideline_hit_rate": 1.0,
+    "n_queries": 101.0
+  },
+  "wall_s": 228.11,
+  "cost_usd": 1.1146,
+  "model_calls": 202,
+  "runs": [
+    {
+      "example_id": "ex_0000",
+      "text": "Stanley tumblers are sold out at every Target within 50 miles, employees say restocks sell out within the hour.",
+      "category": "real",
+      "gold": {
+        "entity": "Stanley tumblers",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "sold out at every Target within 50 miles"
+      },
+      "record": {
+        "entity": "Stanley tumblers",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "sold out at every Target within 50 miles"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.755,
+      "error": null
+    },
+    {
+      "example_id": "ex_0001",
+      "text": "I waited six weeks for my KitchenAid mixer because they were on backorder everywhere.",
+      "category": "real",
+      "gold": {
+        "entity": "KitchenAid mixer",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "on backorder everywhere"
+      },
+      "record": {
+        "entity": "KitchenAid mixer",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "they were on backorder everywhere"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 20.126,
+      "error": null
+    },
+    {
+      "example_id": "ex_0002",
+      "text": "Target is offering 30% off all patio furniture this weekend only.",
+      "category": "real",
+      "gold": {
+        "entity": "patio furniture",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 30,
+        "evidence_span": "30% off all patio furniture"
+      },
+      "record": {
+        "entity": "patio furniture",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 30,
+        "evidence_span": "30% off all patio furniture"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.266,
+      "error": null
+    },
+    {
+      "example_id": "ex_0003",
+      "text": "Best Buy slashed prices on last year's PS5 consoles by $100 ahead of the new model launch.",
+      "category": "real",
+      "gold": {
+        "entity": "PS5 consoles",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 100,
+        "evidence_span": "slashed prices on last year's PS5 consoles by $100"
+      },
+      "record": {
+        "entity": "last year's PS5 consoles",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 100,
+        "evidence_span": "slashed prices on last year's PS5 consoles by $100"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.819,
+      "error": null
+    },
+    {
+      "example_id": "ex_0004",
+      "text": "Apple unveiled the iPhone 17 today with a redesigned camera system and a new titanium finish.",
+      "category": "real",
+      "gold": {
+        "entity": "iPhone 17",
+        "event_type": "product_launch",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "Apple unveiled the iPhone 17 today"
+      },
+      "record": {
+        "entity": "iPhone 17",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Apple unveiled the iPhone 17 today"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.172,
+      "error": null
+    },
+    {
+      "example_id": "ex_0005",
+      "text": "Preorders for the new Nintendo console crashed the retailer's website within minutes of opening.",
+      "category": "real",
+      "gold": {
+        "entity": "Nintendo console",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "crashed the retailer's website within minutes"
+      },
+      "record": {
+        "entity": "new Nintendo console",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "crashed the retailer's website within minutes of opening"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.508,
+      "error": null
+    },
+    {
+      "example_id": "ex_0006",
+      "text": "A brutal heat wave across the Southwest has pushed sales of portable air conditioners through the roof.",
+      "category": "real",
+      "gold": {
+        "entity": "portable air conditioners",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "pushed sales of portable air conditioners through the roof"
+      },
+      "record": {
+        "entity": "portable air conditioners",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "pushed sales of portable air conditioners through the roof"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 20.126,
+      "error": null
+    },
+    {
+      "example_id": "ex_0007",
+      "text": "An unusually mild winter in the Northeast has left space heater retailers with shelves full of unsold stock.",
+      "category": "real",
+      "gold": {
+        "entity": "space heaters",
+        "event_type": "weather",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "shelves full of unsold stock"
+      },
+      "record": {
+        "entity": "space heaters",
+        "event_type": "weather",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "shelves full of unsold stock"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.97,
+      "error": null
+    },
+    {
+      "example_id": "ex_0008",
+      "text": "TikTok users are obsessed with a $12 mini waffle maker, and it's now the top seller in its category.",
+      "category": "real",
+      "gold": {
+        "entity": "mini waffle maker",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "it's now the top seller in its category"
+      },
+      "record": {
+        "entity": "mini waffle maker",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "it's now the top seller in its category"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 12.879,
+      "error": null
+    },
+    {
+      "example_id": "ex_0009",
+      "text": "The 'quiet luxury' aesthetic is fading fast on fashion TikTok, and resale prices for the logo-heavy bags it replaced are creeping back up.",
+      "category": "real",
+      "gold": {
+        "entity": "logo-heavy bags",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "resale prices for the logo-heavy bags it replaced are creeping back up"
+      },
+      "record": {
+        "entity": "logo-heavy bags",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "resale prices for the logo-heavy bags it replaced are creeping back up"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 12.519,
+      "error": null
+    },
+    {
+      "example_id": "ex_0010",
+      "text": "This blender stopped working after two weeks. Total waste of money, do not buy.",
+      "category": "real",
+      "gold": {
+        "entity": "blender",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "Total waste of money, do not buy"
+      },
+      "record": {
+        "entity": "blender",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "do not buy"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 13.914,
+      "error": null
+    },
+    {
+      "example_id": "ex_0011",
+      "text": "Absolutely love these running shoes, ordering a second pair in a different color right now.",
+      "category": "real",
+      "gold": {
+        "entity": "running shoes",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "ordering a second pair in a different color right now"
+      },
+      "record": {
+        "entity": "running shoes",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "ordering a second pair in a different color right now"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.847,
+      "error": null
+    },
+    {
+      "example_id": "ex_0012",
+      "text": "Costco is rationing bottled water purchases to two cases per household ahead of the storm.",
+      "category": "real",
+      "gold": {
+        "entity": "bottled water",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "rationing bottled water purchases to two cases per household"
+      },
+      "record": {
+        "entity": "bottled water",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "rationing bottled water purchases to two cases per household"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 14.493,
+      "error": null
+    },
+    {
+      "example_id": "ex_0013",
+      "text": "A viral celebrity endorsement sent this skincare serum's sales up 400% in a single week, according to the brand.",
+      "category": "real",
+      "gold": {
+        "entity": "skincare serum",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 400,
+        "evidence_span": "sales up 400% in a single week"
+      },
+      "record": {
+        "entity": "skincare serum",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 400,
+        "evidence_span": "sales up 400%"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.953,
+      "error": null
+    },
+    {
+      "example_id": "ex_0014",
+      "text": "The airline is cutting fares on transatlantic routes by as much as 40% for the fall shoulder season.",
+      "category": "real",
+      "gold": {
+        "entity": "transatlantic flights",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 40,
+        "evidence_span": "cutting fares on transatlantic routes by as much as 40%"
+      },
+      "record": {
+        "entity": "transatlantic routes",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 40,
+        "evidence_span": "cutting fares on transatlantic routes by as much as 40%"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.923,
+      "error": null
+    },
+    {
+      "example_id": "ex_0015",
+      "text": "Egg prices have doubled since the outbreak, and some grocery chains are limiting purchases to one carton per customer.",
+      "category": "real",
+      "gold": {
+        "entity": "eggs",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 2,
+        "evidence_span": "Egg prices have doubled since the outbreak"
+      },
+      "record": {
+        "entity": "eggs",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "Egg prices have doubled since the outbreak"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.664,
+      "error": null
+    },
+    {
+      "example_id": "ex_0016",
+      "text": "Reviewers are calling this the worst laptop the company has ever shipped, citing constant crashes.",
+      "category": "real",
+      "gold": {
+        "entity": "laptop",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "the worst laptop the company has ever shipped"
+      },
+      "record": {
+        "entity": "laptop",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "the worst laptop the company has ever shipped"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.176,
+      "error": null
+    },
+    {
+      "example_id": "ex_0017",
+      "text": "A recall notice for the stroller has left store shelves nearly empty as the company pulls remaining units.",
+      "category": "real",
+      "gold": {
+        "entity": "stroller",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "the company pulls remaining units"
+      },
+      "record": {
+        "entity": "stroller",
+        "event_type": "shortage",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "left store shelves nearly empty"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.708,
+      "error": null
+    },
+    {
+      "example_id": "ex_0018",
+      "text": "Demand for artificial Christmas trees always spikes in the first two weeks of November.",
+      "category": "real",
+      "gold": {
+        "entity": "artificial Christmas trees",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Demand for artificial Christmas trees always spikes"
+      },
+      "record": {
+        "entity": "artificial Christmas trees",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "always spikes in the first two weeks of November"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.408,
+      "error": null
+    },
+    {
+      "example_id": "ex_0019",
+      "text": "The umbrella stand at the corner store has been empty for three days straight because of the rain.",
+      "category": "real",
+      "gold": {
+        "entity": "umbrellas",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "empty for three days straight because of the rain"
+      },
+      "record": {
+        "entity": "umbrella",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "empty for three days straight because of the rain"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.468,
+      "error": null
+    },
+    {
+      "example_id": "ex_0020",
+      "text": "Ford is offering 0% financing for 72 months on all electric trucks through the end of the month.",
+      "category": "real",
+      "gold": {
+        "entity": "electric trucks",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 0,
+        "evidence_span": "0% financing for 72 months"
+      },
+      "record": {
+        "entity": "Ford electric trucks",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Ford is offering 0% financing for 72 months on all electric trucks"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.687,
+      "error": null
+    },
+    {
+      "example_id": "ex_0021",
+      "text": "This influencer's cookbook has been the number one bestseller on Amazon for eleven straight weeks.",
+      "category": "real",
+      "gold": {
+        "entity": "cookbook",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "the number one bestseller on Amazon for eleven straight weeks"
+      },
+      "record": {
+        "entity": "cookbook",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "number one bestseller on Amazon for eleven straight weeks"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.225,
+      "error": null
+    },
+    {
+      "example_id": "ex_0022",
+      "text": "Local hardware stores report generators flying off the shelves as the hurricane approaches the coast.",
+      "category": "real",
+      "gold": {
+        "entity": "generators",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "flying off the shelves as the hurricane approaches"
+      },
+      "record": {
+        "entity": "generators",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "generators flying off the shelves"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.751,
+      "error": null
+    },
+    {
+      "example_id": "ex_0023",
+      "text": "Sunscreen sales usually fall off a cliff the week after Labor Day.",
+      "category": "real",
+      "gold": {
+        "entity": "sunscreen",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "sales usually fall off a cliff the week after Labor Day"
+      },
+      "record": {
+        "entity": "Sunscreen",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "fall off a cliff"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.986,
+      "error": null
+    },
+    {
+      "example_id": "ex_0024",
+      "text": "The gym said membership sign-ups slowed noticeably after they raised monthly dues.",
+      "category": "real",
+      "gold": {
+        "entity": "gym membership",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "sign-ups slowed noticeably after they raised monthly dues"
+      },
+      "record": {
+        "entity": "gym membership",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "membership sign-ups slowed noticeably"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.207,
+      "error": null
+    },
+    {
+      "example_id": "ex_0025",
+      "text": "Three stars. Fine for the price, nothing special, works as described.",
+      "category": "real",
+      "gold": {
+        "entity": "product",
+        "event_type": "review",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "Fine for the price, nothing special"
+      },
+      "record": {
+        "entity": null,
+        "event_type": "review",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "nothing special"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.174,
+      "error": null
+    },
+    {
+      "example_id": "ex_0026",
+      "text": "A viral TikTok claiming this vitamin cures insomnia has wiped it off shelves nationwide.",
+      "category": "real",
+      "gold": {
+        "entity": "vitamin supplement",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "has wiped it off shelves nationwide"
+      },
+      "record": {
+        "entity": "this vitamin",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "wiped it off shelves nationwide"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.124,
+      "error": null
+    },
+    {
+      "example_id": "ex_0027",
+      "text": "The car dealership says used SUVs are sitting on the lot longer than they have in years.",
+      "category": "real",
+      "gold": {
+        "entity": "used SUVs",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "sitting on the lot longer than they have in years"
+      },
+      "record": {
+        "entity": "used SUVs",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "used SUVs are sitting on the lot longer than they have in years"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.881,
+      "error": null
+    },
+    {
+      "example_id": "ex_0028",
+      "text": "Ticket resale prices for the reunion tour have tripled since the band announced only ten cities.",
+      "category": "real",
+      "gold": {
+        "entity": "concert tickets",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 3,
+        "evidence_span": "resale prices for the reunion tour have tripled"
+      },
+      "record": {
+        "entity": "reunion tour tickets",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 3,
+        "evidence_span": "tripled"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.965,
+      "error": null
+    },
+    {
+      "example_id": "ex_0029",
+      "text": "I returned this jacket the same day, the sizing runs so small it's unwearable.",
+      "category": "real",
+      "gold": {
+        "entity": "jacket",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "I returned this jacket the same day"
+      },
+      "record": {
+        "entity": "jacket",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "I returned this jacket the same day"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.501,
+      "error": null
+    },
+    {
+      "example_id": "ex_0030",
+      "text": "The bakery says its holiday pie orders are already booked solid through Christmas Eve.",
+      "category": "real",
+      "gold": {
+        "entity": "holiday pies",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "orders are already booked solid through Christmas Eve"
+      },
+      "record": {
+        "entity": "holiday pie",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "holiday pie orders are already booked solid through Christmas Eve"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.619,
+      "error": null
+    },
+    {
+      "example_id": "ex_0031",
+      "text": "A wave of counterfeit reviews artificially inflated this charger's rating before Amazon removed them.",
+      "category": "real",
+      "gold": {
+        "entity": "phone charger",
+        "event_type": "other",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "artificially inflated this charger's rating"
+      },
+      "record": {
+        "entity": "charger",
+        "event_type": "review",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "artificially inflated this charger's rating"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.965,
+      "error": null
+    },
+    {
+      "example_id": "ex_0032",
+      "text": "The toy company says preorders for the holiday doll line are already outpacing last year's entire season.",
+      "category": "real",
+      "gold": {
+        "entity": "holiday doll line",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "already outpacing last year's entire season"
+      },
+      "record": {
+        "entity": "holiday doll line",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "preorders for the holiday doll line are already outpacing last year's entire season"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.819,
+      "error": null
+    },
+    {
+      "example_id": "ex_0033",
+      "text": "Local nurseries report a run on tomato seedlings every year as soon as the last frost passes.",
+      "category": "real",
+      "gold": {
+        "entity": "tomato seedlings",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "a run on tomato seedlings every year"
+      },
+      "record": {
+        "entity": "tomato seedlings",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "a run on tomato seedlings"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.522,
+      "error": null
+    },
+    {
+      "example_id": "ex_0034",
+      "text": "This coffee maker broke on day one. Sent it back immediately.",
+      "category": "real",
+      "gold": {
+        "entity": "coffee maker",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "broke on day one"
+      },
+      "record": {
+        "entity": "coffee maker",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "broke on day one"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.875,
+      "error": null
+    },
+    {
+      "example_id": "ex_0035",
+      "text": "The retailer quietly discontinued the scent, and now open bottles are reselling online for triple the original price.",
+      "category": "real",
+      "gold": {
+        "entity": "perfume",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 3,
+        "evidence_span": "reselling online for triple the original price"
+      },
+      "record": {
+        "entity": "the scent",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "open bottles are reselling online for triple the original price"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.38,
+      "error": null
+    },
+    {
+      "example_id": "ex_0036",
+      "text": "Buy one get one free on all board games this week only, in-store and online.",
+      "category": "real",
+      "gold": {
+        "entity": "board games",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "Buy one get one free on all board games this week only"
+      },
+      "record": {
+        "entity": "board games",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Buy one get one free on all board games"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.992,
+      "error": null
+    },
+    {
+      "example_id": "ex_0037",
+      "text": "The airline's new nonstop route to Lisbon sold out its first three flights within a day of going on sale.",
+      "category": "real",
+      "gold": {
+        "entity": "airline route to Lisbon",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "sold out its first three flights within a day"
+      },
+      "record": {
+        "entity": "nonstop route to Lisbon",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "sold out its first three flights within a day of going on sale"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.588,
+      "error": null
+    },
+    {
+      "example_id": "ex_0038",
+      "text": "Home heating oil deliveries are backed up two weeks as the cold snap drags on.",
+      "category": "real",
+      "gold": {
+        "entity": "heating oil",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "backed up two weeks as the cold snap drags on"
+      },
+      "record": {
+        "entity": "home heating oil",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "deliveries are backed up two weeks as the cold snap drags on"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.425,
+      "error": null
+    },
+    {
+      "example_id": "ex_0039",
+      "text": "This is genuinely the best pair of headphones I've owned, buying a second pair as a gift.",
+      "category": "real",
+      "gold": {
+        "entity": "headphones",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "buying a second pair as a gift"
+      },
+      "record": {
+        "entity": "headphones",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "buying a second pair as a gift"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.886,
+      "error": null
+    },
+    {
+      "example_id": "ex_0040",
+      "text": "Warehouse club says paper towel demand has normalized after last month's brief panic-buying spike.",
+      "category": "real",
+      "gold": {
+        "entity": "paper towels",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "demand has normalized after last month's brief panic-buying spike"
+      },
+      "record": {
+        "entity": "paper towels",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "paper towel demand has normalized"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.31,
+      "error": null
+    },
+    {
+      "example_id": "ex_0041",
+      "text": "The skincare brand pulled the product from shelves after a wave of allergic-reaction complaints online.",
+      "category": "real",
+      "gold": {
+        "entity": "skincare product",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "pulled the product from shelves after a wave of allergic-reaction complaints"
+      },
+      "record": {
+        "entity": "skincare brand product",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "pulled the product from shelves"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.665,
+      "error": null
+    },
+    {
+      "example_id": "ex_0042",
+      "text": "Costco's rotisserie chicken price has stayed at $4.99 for over a decade despite inflation.",
+      "category": "real",
+      "gold": {
+        "entity": "rotisserie chicken",
+        "event_type": "other",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "price has stayed at $4.99 for over a decade"
+      },
+      "record": {
+        "entity": "Costco rotisserie chicken",
+        "event_type": "other",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "price has stayed at $4.99 for over a decade"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.043,
+      "error": null
+    },
+    {
+      "example_id": "ex_0043",
+      "text": "The shoe brand's collab with the designer sold out globally in under four minutes.",
+      "category": "real",
+      "gold": {
+        "entity": "designer shoe collab",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 4,
+        "evidence_span": "sold out globally in under four minutes"
+      },
+      "record": {
+        "entity": "shoe brand's collab with the designer",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "sold out globally in under four minutes"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.165,
+      "error": null
+    },
+    {
+      "example_id": "ex_0044",
+      "text": "Local florists say Valentine's Day rose orders are down sharply this year compared to last.",
+      "category": "real",
+      "gold": {
+        "entity": "roses",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "orders are down sharply this year compared to last"
+      },
+      "record": {
+        "entity": "Valentine's Day roses",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "rose orders are down sharply"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.734,
+      "error": null
+    },
+    {
+      "example_id": "ex_0045",
+      "text": "This vacuum cleaner lost suction within a month, very disappointed.",
+      "category": "real",
+      "gold": {
+        "entity": "vacuum cleaner",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "lost suction within a month"
+      },
+      "record": {
+        "entity": "vacuum cleaner",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "lost suction within a month"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.625,
+      "error": null
+    },
+    {
+      "example_id": "ex_0046",
+      "text": "The grocery chain says demand for plant-based meat alternatives has plateaued after years of growth.",
+      "category": "real",
+      "gold": {
+        "entity": "plant-based meat",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "demand for plant-based meat alternatives has plateaued"
+      },
+      "record": {
+        "entity": "plant-based meat alternatives",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "demand for plant-based meat alternatives has plateaued"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.15,
+      "error": null
+    },
+    {
+      "example_id": "ex_0047",
+      "text": "Snow shovel sales spiked overnight as the first big storm of the season approaches the Midwest.",
+      "category": "real",
+      "gold": {
+        "entity": "snow shovels",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "sales spiked overnight as the first big storm of the season approaches"
+      },
+      "record": {
+        "entity": "snow shovel",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "Snow shovel sales spiked overnight"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.933,
+      "error": null
+    },
+    {
+      "example_id": "ex_0048",
+      "text": "A factory fire at the supplier has halted shipments of the popular action figure indefinitely.",
+      "category": "real",
+      "gold": {
+        "entity": "action figure",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "halted shipments of the popular action figure indefinitely"
+      },
+      "record": {
+        "entity": "popular action figure",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "halted shipments of the popular action figure indefinitely"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.021,
+      "error": null
+    },
+    {
+      "example_id": "ex_0049",
+      "text": "This mattress is amazing, best sleep I've had in years, highly recommend.",
+      "category": "real",
+      "gold": {
+        "entity": "mattress",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "best sleep I've had in years"
+      },
+      "record": {
+        "entity": "mattress",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "highly recommend"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.556,
+      "error": null
+    },
+    {
+      "example_id": "ex_0050",
+      "text": "The department store's spring clearance event cuts prices on winter coats by up to 70%.",
+      "category": "real",
+      "gold": {
+        "entity": "winter coats",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 70,
+        "evidence_span": "cuts prices on winter coats by up to 70%"
+      },
+      "record": {
+        "entity": "winter coats",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 70,
+        "evidence_span": "cuts prices on winter coats by up to 70%"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.73,
+      "error": null
+    },
+    {
+      "example_id": "ex_0051",
+      "text": "Wholesale clubs report office chair sales cooling off now that most companies have finished return-to-office moves.",
+      "category": "real",
+      "gold": {
+        "entity": "office chairs",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "sales cooling off now that most companies have finished return-to-office moves"
+      },
+      "record": {
+        "entity": "office chair",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "office chair sales cooling off"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.044,
+      "error": null
+    },
+    {
+      "example_id": "ex_0052",
+      "text": "The limited-edition sneaker drop is already reselling for five times retail on resale apps.",
+      "category": "real",
+      "gold": {
+        "entity": "limited-edition sneakers",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 5,
+        "evidence_span": "reselling for five times retail"
+      },
+      "record": {
+        "entity": "limited-edition sneaker drop",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 5,
+        "evidence_span": "already reselling for five times retail"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.011,
+      "error": null
+    },
+    {
+      "example_id": "ex_0053",
+      "text": "Farmers market vendors say demand for local honey has been steady for the past three seasons, no real change.",
+      "category": "real",
+      "gold": {
+        "entity": "local honey",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "demand for local honey has been steady for the past three seasons, no real change"
+      },
+      "record": {
+        "entity": "local honey",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "demand for local honey has been steady for the past three seasons"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.377,
+      "error": null
+    },
+    {
+      "example_id": "ex_0054",
+      "text": "The airline reported a surge in bookings to Japan after the yen hit a two-decade low against the dollar.",
+      "category": "real",
+      "gold": {
+        "entity": "flights to Japan",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "a surge in bookings to Japan"
+      },
+      "record": {
+        "entity": "bookings to Japan",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "a surge in bookings to Japan"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.495,
+      "error": null
+    },
+    {
+      "example_id": "ex_0055",
+      "text": "This children's book has been on back order at every major retailer since the author's TV interview aired.",
+      "category": "real",
+      "gold": {
+        "entity": "children's book",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "on back order at every major retailer"
+      },
+      "record": {
+        "entity": "children's book",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "on back order at every major retailer"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.379,
+      "error": null
+    },
+    {
+      "example_id": "ex_0056",
+      "text": "The store manager says foot traffic has dropped noticeably since the new outlet mall opened nearby.",
+      "category": "real",
+      "gold": {
+        "entity": "store foot traffic",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "foot traffic has dropped noticeably"
+      },
+      "record": {
+        "entity": "store foot traffic",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "foot traffic has dropped noticeably"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.299,
+      "error": null
+    },
+    {
+      "example_id": "ex_0057",
+      "text": "Costume shops report Halloween decoration sales are tracking well below last year's pace.",
+      "category": "real",
+      "gold": {
+        "entity": "Halloween decorations",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "sales are tracking well below last year's pace"
+      },
+      "record": {
+        "entity": "Halloween decoration",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "sales are tracking well below last year's pace"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.352,
+      "error": null
+    },
+    {
+      "example_id": "ex_0058",
+      "text": "The bike shop said e-bike sales have roughly tripled since the city added new dedicated bike lanes.",
+      "category": "real",
+      "gold": {
+        "entity": "e-bikes",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 3,
+        "evidence_span": "sales have roughly tripled"
+      },
+      "record": {
+        "entity": "e-bikes",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "e-bike sales have roughly tripled"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.396,
+      "error": null
+    },
+    {
+      "example_id": "ex_0059",
+      "text": "I've bought this same detergent for ten years and it still works exactly as well as always.",
+      "category": "real",
+      "gold": {
+        "entity": "detergent",
+        "event_type": "review",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "works exactly as well as always"
+      },
+      "record": {
+        "entity": "detergent",
+        "event_type": "review",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "it still works exactly as well as always"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.2,
+      "error": null
+    },
+    {
+      "example_id": "ex_0060",
+      "text": "The startup's new noise-cancelling earbuds got a glowing review from a major tech outlet this morning.",
+      "category": "real",
+      "gold": {
+        "entity": "noise-cancelling earbuds",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "got a glowing review from a major tech outlet"
+      },
+      "record": {
+        "entity": "noise-cancelling earbuds",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "got a glowing review from a major tech outlet"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.965,
+      "error": null
+    },
+    {
+      "example_id": "ex_0061",
+      "text": "A listeria scare has pulled the frozen waffles from every major grocery chain in the region.",
+      "category": "real",
+      "gold": {
+        "entity": "frozen waffles",
+        "event_type": "shortage",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "pulled the frozen waffles from every major grocery chain"
+      },
+      "record": {
+        "entity": "frozen waffles",
+        "event_type": "shortage",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "pulled the frozen waffles from every major grocery chain in the region"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 21.027,
+      "error": null
+    },
+    {
+      "example_id": "ex_0062",
+      "text": "The toy retailer says holiday demand forecasts for board games are up modestly, roughly 8% year over year.",
+      "category": "real",
+      "gold": {
+        "entity": "board games",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 8,
+        "evidence_span": "up modestly, roughly 8% year over year"
+      },
+      "record": {
+        "entity": "board games",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 8,
+        "evidence_span": "board games are up modestly, roughly 8% year over year"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.143,
+      "error": null
+    },
+    {
+      "example_id": "ex_0063",
+      "text": "This paint peeled off the wall within a week. Waste of money.",
+      "category": "real",
+      "gold": {
+        "entity": "paint",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "peeled off the wall within a week"
+      },
+      "record": {
+        "entity": "paint",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "Waste of money"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.241,
+      "error": null
+    },
+    {
+      "example_id": "ex_0064",
+      "text": "The furniture chain is clearing out last season's sofas at half price to make room for new inventory.",
+      "category": "real",
+      "gold": {
+        "entity": "sofas",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 50,
+        "evidence_span": "clearing out last season's sofas at half price"
+      },
+      "record": {
+        "entity": "last season's sofas",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "clearing out last season's sofas at half price"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 20.464,
+      "error": null
+    },
+    {
+      "example_id": "ex_0065",
+      "text": "Weather forecasters expect a mild fall, and retailers are already bracing for soft demand on wool sweaters.",
+      "category": "real",
+      "gold": {
+        "entity": "wool sweaters",
+        "event_type": "weather",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "bracing for soft demand on wool sweaters"
+      },
+      "record": {
+        "entity": "wool sweaters",
+        "event_type": "weather",
+        "direction": "decrease",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "soft demand on wool sweaters"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.824,
+      "error": null
+    },
+    {
+      "example_id": "ex_0066",
+      "text": "Demand for blue widgets increased sharply after the store announced a 25% discount.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "blue widgets",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 25,
+        "evidence_span": "increased sharply after the store announced a 25% discount"
+      },
+      "record": {
+        "entity": "blue widgets",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "increased sharply"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.758,
+      "error": null
+    },
+    {
+      "example_id": "ex_0067",
+      "text": "Sales of compact drones dropped after the manufacturer raised prices by 15%.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "compact drones",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 15,
+        "evidence_span": "dropped after the manufacturer raised prices by 15%"
+      },
+      "record": {
+        "entity": "compact drones",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Sales of compact drones dropped"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 20.272,
+      "error": null
+    },
+    {
+      "example_id": "ex_0068",
+      "text": "garden hoses are completely out of stock at every store in the city.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "garden hoses",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "completely out of stock at every store in the city"
+      },
+      "record": {
+        "entity": "garden hoses",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "completely out of stock at every store in the city"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.761,
+      "error": null
+    },
+    {
+      "example_id": "ex_0069",
+      "text": "The new wireless routers launched today to mixed reviews from early buyers.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "wireless routers",
+        "event_type": "product_launch",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "launched today to mixed reviews"
+      },
+      "record": {
+        "entity": "wireless routers",
+        "event_type": "product_launch",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "mixed reviews"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.077,
+      "error": null
+    },
+    {
+      "example_id": "ex_0070",
+      "text": "A cold snap this week caused a small uptick in demand for yoga mats.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "yoga mats",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "caused a small uptick in demand"
+      },
+      "record": {
+        "entity": "yoga mats",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "a small uptick in demand for yoga mats"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.874,
+      "error": null
+    },
+    {
+      "example_id": "ex_0071",
+      "text": "insulated lunch boxes remain on the shelf, sales have been flat for months.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "insulated lunch boxes",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "sales have been flat for months"
+      },
+      "record": {
+        "entity": "insulated lunch boxes",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "sales have been flat for months"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.999,
+      "error": null
+    },
+    {
+      "example_id": "ex_0072",
+      "text": "Customers gave the folding bikes a five-star rating and say they would buy again.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "folding bikes",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "would buy again"
+      },
+      "record": {
+        "entity": "folding bikes",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "say they would buy again"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.841,
+      "error": null
+    },
+    {
+      "example_id": "ex_0073",
+      "text": "Reviewers say the espresso machines broke within days and demand has since collapsed.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "espresso machines",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "demand has since collapsed"
+      },
+      "record": {
+        "entity": "espresso machines",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "demand has since collapsed"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.233,
+      "error": null
+    },
+    {
+      "example_id": "ex_0074",
+      "text": "Demand for desk lamps increased sharply after the store announced a 25% discount.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "desk lamps",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 25,
+        "evidence_span": "increased sharply after the store announced a 25% discount"
+      },
+      "record": {
+        "entity": "desk lamps",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "Demand for desk lamps increased sharply"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.054,
+      "error": null
+    },
+    {
+      "example_id": "ex_0075",
+      "text": "Sales of hiking boots dropped after the manufacturer raised prices by 15%.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "hiking boots",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 15,
+        "evidence_span": "dropped after the manufacturer raised prices by 15%"
+      },
+      "record": {
+        "entity": "hiking boots",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Sales of hiking boots dropped"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.187,
+      "error": null
+    },
+    {
+      "example_id": "ex_0076",
+      "text": "The new blue widgets launched today to mixed reviews from early buyers.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "blue widgets",
+        "event_type": "product_launch",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "launched today to mixed reviews"
+      },
+      "record": {
+        "entity": "blue widgets",
+        "event_type": "product_launch",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "mixed reviews"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.912,
+      "error": null
+    },
+    {
+      "example_id": "ex_0077",
+      "text": "A cold snap this week caused a small uptick in demand for compact drones.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "compact drones",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "caused a small uptick in demand"
+      },
+      "record": {
+        "entity": "compact drones",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "small uptick in demand for compact drones"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.723,
+      "error": null
+    },
+    {
+      "example_id": "ex_0078",
+      "text": "garden hoses remain on the shelf, sales have been flat for months.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "garden hoses",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "sales have been flat for months"
+      },
+      "record": {
+        "entity": "garden hoses",
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "sales have been flat for months"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.315,
+      "error": null
+    },
+    {
+      "example_id": "ex_0079",
+      "text": "Customers gave the wireless routers a five-star rating and say they would buy again.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "wireless routers",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "would buy again"
+      },
+      "record": {
+        "entity": "wireless routers",
+        "event_type": "review",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "say they would buy again"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.34,
+      "error": null
+    },
+    {
+      "example_id": "ex_0080",
+      "text": "Reviewers say the yoga mats broke within days and demand has since collapsed.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "yoga mats",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "demand has since collapsed"
+      },
+      "record": {
+        "entity": "yoga mats",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "demand has since collapsed"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.355,
+      "error": null
+    },
+    {
+      "example_id": "ex_0081",
+      "text": "Demand for insulated lunch boxes increased sharply after the store announced a 25% discount.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "insulated lunch boxes",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 25,
+        "evidence_span": "increased sharply after the store announced a 25% discount"
+      },
+      "record": {
+        "entity": "insulated lunch boxes",
+        "event_type": "promotion",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "Demand for insulated lunch boxes increased sharply"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 26.188,
+      "error": null
+    },
+    {
+      "example_id": "ex_0082",
+      "text": "Sales of folding bikes dropped after the manufacturer raised prices by 15%.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "folding bikes",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 15,
+        "evidence_span": "dropped after the manufacturer raised prices by 15%"
+      },
+      "record": {
+        "entity": "folding bikes",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Sales of folding bikes dropped"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 24.278,
+      "error": null
+    },
+    {
+      "example_id": "ex_0083",
+      "text": "espresso machines are completely out of stock at every store in the city.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "espresso machines",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "completely out of stock at every store in the city"
+      },
+      "record": {
+        "entity": "espresso machines",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "completely out of stock at every store in the city"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.616,
+      "error": null
+    },
+    {
+      "example_id": "ex_0084",
+      "text": "The new desk lamps launched today to mixed reviews from early buyers.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "desk lamps",
+        "event_type": "product_launch",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "launched today to mixed reviews"
+      },
+      "record": {
+        "entity": "desk lamps",
+        "event_type": "product_launch",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "launched today to mixed reviews"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 17.101,
+      "error": null
+    },
+    {
+      "example_id": "ex_0085",
+      "text": "A cold snap this week caused a small uptick in demand for hiking boots.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "hiking boots",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "caused a small uptick in demand"
+      },
+      "record": {
+        "entity": "hiking boots",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "small uptick in demand"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.714,
+      "error": null
+    },
+    {
+      "example_id": "ex_0086",
+      "text": "The store reported a 50% increase in umbrella sales during last week's rainstorm.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "umbrellas",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 50,
+        "evidence_span": "50% increase in umbrella sales during last week's rainstorm"
+      },
+      "record": {
+        "entity": "umbrella",
+        "event_type": "weather",
+        "direction": "increase",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 50,
+        "evidence_span": "50% increase in umbrella sales"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.785,
+      "error": null
+    },
+    {
+      "example_id": "ex_0087",
+      "text": "There is no mention of any product, price, or event in this sentence.",
+      "category": "synthetic",
+      "gold": {
+        "entity": null,
+        "event_type": "other",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": ""
+      },
+      "record": {
+        "entity": null,
+        "event_type": "other",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "There is no mention of any product, price, or event in this sentence."
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.168,
+      "error": null
+    },
+    {
+      "example_id": "ex_0088",
+      "text": "Bicycle sales fell by exactly 10% last quarter according to the manufacturer's report.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "bicycles",
+        "event_type": "other",
+        "direction": "decrease",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 10,
+        "evidence_span": "fell by exactly 10% last quarter"
+      },
+      "record": {
+        "entity": "Bicycle",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "explicit_numeric",
+        "numeric_magnitude": 10,
+        "evidence_span": "Bicycle sales fell by exactly 10%"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.781,
+      "error": null
+    },
+    {
+      "example_id": "ex_0089",
+      "text": "The candle shop's new scent launched to no measurable change in weekly sales.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "candles",
+        "event_type": "product_launch",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "no measurable change in weekly sales"
+      },
+      "record": {
+        "entity": "candle shop's new scent",
+        "event_type": "product_launch",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "no measurable change in weekly sales"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 16.996,
+      "error": null
+    },
+    {
+      "example_id": "ex_0090",
+      "text": "Grocery stores are limiting flour purchases to two bags per customer due to a shortage.",
+      "category": "synthetic",
+      "gold": {
+        "entity": "flour",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "limiting flour purchases to two bags per customer due to a shortage"
+      },
+      "record": {
+        "entity": "flour",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "limiting flour purchases to two bags per customer due to a shortage"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.996,
+      "error": null
+    },
+    {
+      "example_id": "ex_0091",
+      "text": "Demand for the tablet did NOT increase after the price cut, contrary to what the company expected.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "tablet",
+        "event_type": "promotion",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "did NOT increase after the price cut"
+      },
+      "record": {
+        "entity": "tablet",
+        "event_type": "promotion",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "Demand for the tablet did NOT increase"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 14.621,
+      "error": null
+    },
+    {
+      "example_id": "ex_0092",
+      "text": "Oh sure, because THIS is exactly the umbrella everyone's been dying to buy in a drought. Sitting on shelves for months.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "umbrella",
+        "event_type": "trend",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Sitting on shelves for months"
+      },
+      "record": {
+        "entity": "umbrella",
+        "event_type": "review",
+        "direction": "decrease",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "Sitting on shelves for months."
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.466,
+      "error": null
+    },
+    {
+      "example_id": "ex_0093",
+      "text": "It's not that people don't want the product, it's that nobody can find it anywhere right now.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "product",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "nobody can find it anywhere right now"
+      },
+      "record": {
+        "entity": null,
+        "event_type": "shortage",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "nobody can find it anywhere right now"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 20.775,
+      "error": null
+    },
+    {
+      "example_id": "ex_0094",
+      "text": "The report mentions three unrelated products but says nothing about how well any of them are selling.",
+      "category": "adversarial",
+      "gold": {
+        "entity": null,
+        "event_type": "other",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": ""
+      },
+      "record": {
+        "entity": null,
+        "event_type": "other",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "says nothing about how well any of them are selling"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 19.375,
+      "error": null
+    },
+    {
+      "example_id": "ex_0095",
+      "text": "Sales weren't down, exactly, they just weren't up either, roughly the same as last quarter.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "product",
+        "event_type": "other",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "roughly the same as last quarter"
+      },
+      "record": {
+        "entity": null,
+        "event_type": "trend",
+        "direction": "neutral",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "roughly the same as last quarter"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 18.648,
+      "error": null
+    },
+    {
+      "example_id": "ex_0096",
+      "text": "Wow, another 'limited edition' drop that definitely isn't just leftover inventory they couldn't move.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "limited edition item",
+        "event_type": "other",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "leftover inventory they couldn't move"
+      },
+      "record": {
+        "entity": null,
+        "event_type": "product_launch",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "another 'limited edition' drop"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.711,
+      "error": null
+    },
+    {
+      "example_id": "ex_0097",
+      "text": "You'd think after the recall nobody would want these car seats anymore, but preorders for the replacement model are already sold out.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "car seats",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "preorders for the replacement model are already sold out"
+      },
+      "record": {
+        "entity": "replacement car seat model",
+        "event_type": "product_launch",
+        "direction": "increase",
+        "magnitude": "high",
+        "numeric_magnitude": null,
+        "evidence_span": "preorders for the replacement model are already sold out"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.143,
+      "error": null
+    },
+    {
+      "example_id": "ex_0098",
+      "text": "The article discusses inflation trends broadly without naming any specific product or brand.",
+      "category": "adversarial",
+      "gold": {
+        "entity": null,
+        "event_type": "other",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": ""
+      },
+      "record": {
+        "entity": null,
+        "event_type": "trend",
+        "direction": "unclear",
+        "magnitude": "none",
+        "numeric_magnitude": null,
+        "evidence_span": "inflation trends"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 13.859,
+      "error": null
+    },
+    {
+      "example_id": "ex_0099",
+      "text": "Nobody is NOT buying these, if that makes sense, it's just that the shelves keep emptying out.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "product",
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "the shelves keep emptying out"
+      },
+      "record": {
+        "entity": null,
+        "event_type": "shortage",
+        "direction": "increase",
+        "magnitude": "medium",
+        "numeric_magnitude": null,
+        "evidence_span": "the shelves keep emptying out"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 15.344,
+      "error": null
+    },
+    {
+      "example_id": "ex_0100",
+      "text": "Sure, sales are 'booming,' if you count going from three units a week to four.",
+      "category": "adversarial",
+      "gold": {
+        "entity": "product",
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "going from three units a week to four"
+      },
+      "record": {
+        "entity": null,
+        "event_type": "trend",
+        "direction": "increase",
+        "magnitude": "low",
+        "numeric_magnitude": null,
+        "evidence_span": "going from three units a week to four"
+      },
+      "status": "finalized",
+      "steps": 2,
+      "tool_calls": [
+        "validate_record",
+        "finalize"
+      ],
+      "valid": true,
+      "recovered_from_error": false,
+      "saw_tool_error": false,
+      "rejected_finalizes": 0,
+      "elapsed_s": 11.616,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Run artefacts. Traces that back a committed baseline are force-added.
+traces/
+evals/results/
+
+# Local databases are never committed.
+*.db
+*.db-wal
+*.db-shm
+
+# The recorded trace that backs the committed baseline is tracked on purpose.
+!evals/recorded_trace.jsonl
